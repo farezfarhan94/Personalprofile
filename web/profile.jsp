@@ -1,4 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,18 +19,29 @@
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
       <div class="card shadow-lg p-4">
+
+        <c:choose>
+          <c:when test="${not empty error}">
+            <div class="alert alert-danger"><c:out value="${error}"/></div>
+          </c:when>
+          <c:otherwise>
+            <div class="alert alert-success">Profile berjaya disimpan.</div>
+          </c:otherwise>
+        </c:choose>
+
         <div class="text-center mb-4">
           <i class="bi bi-person-circle" style="font-size:4rem;color:#764ba2"></i>
-          <h3 class="mt-2">${name}</h3>
-          <p class="text-muted">${program}</p>
+          <h3 class="mt-2"><c:out value="${profile.name}"/></h3>
+          <p class="text-muted"><c:out value="${profile.program}"/></p>
         </div>
         <ul class="list-group list-group-flush">
-          <li class="list-group-item"><span class="label"><i class="bi bi-card-text"></i> Student ID:</span> ${studentId}</li>
-          <li class="list-group-item"><span class="label"><i class="bi bi-envelope"></i> Email:</span> ${email}</li>
-          <li class="list-group-item"><span class="label"><i class="bi bi-heart"></i> Hobbies:</span> ${hobbies}</li>
-          <li class="list-group-item"><span class="label"><i class="bi bi-chat-quote"></i> About Me:</span> ${intro}</li>
+          <li class="list-group-item"><span class="label">Student ID:</span> <c:out value="${profile.studentId}"/></li>
+          <li class="list-group-item"><span class="label">Email:</span> <c:out value="${profile.email}"/></li>
+          <li class="list-group-item"><span class="label">Hobbies:</span> <c:out value="${profile.hobbies}"/></li>
+          <li class="list-group-item"><span class="label">About Me:</span> <c:out value="${profile.intro}"/></li>
         </ul>
-        <a href="index.html" class="btn btn-outline-primary mt-4 w-100"><i class="bi bi-arrow-left"></i> Back</a>
+        <a href="index.html" class="btn btn-outline-primary mt-4 w-100">Back</a>
+        <a href="ViewProfilesServlet" class="btn btn-primary mt-2 w-100">View All Profiles</a>
       </div>
     </div>
   </div>
